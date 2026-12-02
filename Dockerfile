@@ -1,8 +1,8 @@
 FROM alpine:3.19 AS builder
 
-RUN apk add --no-cache gcc libc-dev make openssl-dev pcre-dev zlib-dev linux-headers
-ARG NGINX_VERSION=1.25.4
-RUN wget "http://nginx.org/download/nginx-${NGINX_VERSION}.tar.gz" && \
+RUN apk add --no-cache gcc libc-dev make openssl-dev pcre2-dev zlib-dev linux-headers
+ARG NGINX_VERSION=1.30.8
+RUN wget "https://nginx.org/download/nginx-${NGINX_VERSION}.tar.gz" && \
     tar -zxf nginx-${NGINX_VERSION}.tar.gz && \
     cd nginx-${NGINX_VERSION} && \
     ./configure \
@@ -15,7 +15,7 @@ RUN wget "http://nginx.org/download/nginx-${NGINX_VERSION}.tar.gz" && \
 
 FROM alpine:3.19
 COPY --from=builder /usr/local/nginx /usr/local/nginx
-RUN apk add --no-cache pcre zlib openssl certbot curl && \
+RUN apk add --no-cache pcre2 zlib openssl certbot curl && \
     curl -sSL https://github.com/hairyhenderson/gomplate/releases/download/v4.3.1/gomplate_linux-amd64 -o /usr/local/bin/gomplate && \
     chmod +x /usr/local/bin/gomplate 
 RUN mkdir -p /var/www/html && \
